@@ -1,0 +1,21 @@
+[
+ {"id": "hardworking", "effect": "speed", "value": 0.1},
+ {"id": "strong", "effect": "speed", "value": 0.08},
+ {"id": "lucky", "effect": "luck", "value": 0.5},
+ {"id": "curious", "effect": "learn", "value": 0.3},
+ {"id": "chatty", "effect": "mood", "value": 1.0},
+ {"id": "musical", "effect": "mood", "value": 1.2},
+ {"id": "gourmet", "effect": "mood", "value": 0.8},
+ {"id": "tidy", "effect": "speed", "value": 0.06},
+ {"id": "dreamer", "effect": "ideas", "value": 0.15},
+ {"id": "early", "effect": "speed", "value": 0.07},
+ {"id": "nightowl", "effect": "speed", "value": 0.07},
+ {"id": "brave", "effect": "speed", "value": 0.05},
+ {"id": "collector", "effect": "luck", "value": 0.35},
+ {"id": "caring", "effect": "mood", "value": 1.4},
+ {"id": "gifted", "effect": "speed", "value": 0.18, "raised": true},
+ {"id": "bright", "effect": "learn", "value": 0.6, "raised": true},
+ {"id": "charmer", "effect": "mood", "value": 2.5, "raised": true},
+ {"id": "finder", "effect": "luck", "value": 0.8, "raised": true},
+ {"id": "inventor", "effect": "ideas", "value": 0.3, "raised": true}
+]

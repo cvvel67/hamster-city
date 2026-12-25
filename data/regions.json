@@ -1,0 +1,51 @@
+[
+ {
+  "id": "polana",
+  "level": 1,
+  "cost": {}
+ },
+ {
+  "id": "grzadka",
+  "level": 5,
+  "cost": {
+   "seeds": 6200,
+   "planks": 40
+  }
+ },
+ {
+  "id": "staw",
+  "level": 9,
+  "cost": {
+   "seeds": 45000,
+   "planks": 120,
+   "thread": 30
+  }
+ },
+ {
+  "id": "skalniak",
+  "level": 13,
+  "cost": {
+   "seeds": 220000,
+   "planks": 260,
+   "bricks": 160
+  }
+ },
+ {
+  "id": "sad",
+  "level": 17,
+  "cost": {
+   "seeds": 1000000,
+   "bricks": 320,
+   "glass": 120
+  }
+ },
+ {
+  "id": "klosz",
+  "level": 21,
+  "cost": {
+   "seeds": 4000000,
+   "glass": 380,
+   "lanterns": 150
+  }
+ }
+]

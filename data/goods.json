@@ -1,0 +1,149 @@
+[
+ {
+  "id": "grain",
+  "cat": "raw",
+  "value": 2.5,
+  "keep": 0.7,
+  "food": 0
+ },
+ {
+  "id": "twigs",
+  "cat": "raw",
+  "value": 2.2,
+  "keep": 0.7,
+  "food": 0
+ },
+ {
+  "id": "pebbles",
+  "cat": "raw",
+  "value": 4,
+  "keep": 0.7,
+  "food": 0
+ },
+ {
+  "id": "fluff",
+  "cat": "raw",
+  "value": 5,
+  "keep": 0.7,
+  "food": 0
+ },
+ {
+  "id": "berries",
+  "cat": "raw",
+  "value": 7.5,
+  "keep": 0.7,
+  "food": 0
+ },
+ {
+  "id": "clay",
+  "cat": "raw",
+  "value": 16,
+  "keep": 0.7,
+  "food": 0
+ },
+ {
+  "id": "glass",
+  "cat": "raw",
+  "value": 47,
+  "keep": 0.7,
+  "food": 0
+ },
+ {
+  "id": "honey",
+  "cat": "raw",
+  "value": 120,
+  "keep": 0.7,
+  "food": 0
+ },
+ {
+  "id": "cocoa",
+  "cat": "raw",
+  "value": 240,
+  "keep": 0.7,
+  "food": 0
+ },
+ {
+  "id": "flour",
+  "cat": "mid",
+  "value": 12,
+  "keep": 0.6,
+  "food": 0
+ },
+ {
+  "id": "planks",
+  "cat": "mid",
+  "value": 12,
+  "keep": 0.6,
+  "food": 0
+ },
+ {
+  "id": "thread",
+  "cat": "mid",
+  "value": 22,
+  "keep": 0.6,
+  "food": 0
+ },
+ {
+  "id": "bricks",
+  "cat": "mid",
+  "value": 90,
+  "keep": 0.6,
+  "food": 0
+ },
+ {
+  "id": "buns",
+  "cat": "product",
+  "value": 45,
+  "keep": 0.04,
+  "food": 0.06
+ },
+ {
+  "id": "scarves",
+  "cat": "product",
+  "value": 75,
+  "keep": 0.04,
+  "food": 0
+ },
+ {
+  "id": "toys",
+  "cat": "product",
+  "value": 80,
+  "keep": 0.04,
+  "food": 0
+ },
+ {
+  "id": "jam",
+  "cat": "product",
+  "value": 80,
+  "keep": 0.04,
+  "food": 0.06
+ },
+ {
+  "id": "pots",
+  "cat": "product",
+  "value": 195,
+  "keep": 0.04,
+  "food": 0
+ },
+ {
+  "id": "lanterns",
+  "cat": "product",
+  "value": 505,
+  "keep": 0.04,
+  "food": 0
+ },
+ {
+  "id": "cakes",
+  "cat": "product",
+  "value": 1100,
+  "keep": 0.04,
+  "food": 0.06
+ },
+ {
+  "id": "pralines",
+  "cat": "product",
+  "value": 2740,
+  "keep": 0.04,
+  "food": 0.06
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "buttons",
+  "items": [
+   "button_wood",
+   "button_pearl",
+   "button_anchor",
+   "button_heart",
+   "button_gold"
+  ],
+  "effect": "price",
+  "value": 0.05
+ },
+ {
+  "id": "keys",
+  "items": [
+   "key_padlock",
+   "key_bird",
+   "key_diary",
+   "key_garden",
+   "key_chest"
+  ],
+  "effect": "orders",
+  "value": 0.1
+ },
+ {
+  "id": "shells",
+  "items": [
+   "shell_snail",
+   "shell_fan",
+   "shell_star",
+   "shell_tower",
+   "shell_pearl"
+  ],
+  "effect": "mood",
+  "value": 5
+ },
+ {
+  "id": "toys",
+  "items": [
+   "toy_marble",
+   "toy_dice",
+   "toy_pawn",
+   "toy_top",
+   "toy_car"
+  ],
+  "effect": "learn",
+  "value": 0.15
+ },
+ {
+  "id": "gems",
+  "items": [
+   "gem_quartz",
+   "gem_amber",
+   "gem_agate",
+   "gem_amethyst",
+   "gem_emerald"
+  ],
+  "effect": "product",
+  "value": 0.06
+ },
+ {
+  "id": "leaves",
+  "items": [
+   "feather_robin",
+   "feather_jay",
+   "leaf_clover",
+   "leaf_ginkgo",
+   "feather_dove"
+  ],
+  "effect": "raw",
+  "value": 0.06
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {"id": "volume", "for": ["raw", "craft"], "effect": "rate", "value": [0.30, 0.50]},
+ {"id": "thrift", "for": ["craft"], "effect": "thrift", "value": [0.30, 0.42]},
+ {"id": "quality", "for": ["product"], "effect": "quality", "value": [0.22, 0.36]},
+ {"id": "near", "for": ["raw"], "effect": "near", "value": [0.10, 0.25]},
+ {"id": "garden", "for": ["raw"], "effect": "beauty", "value": [5, 9]},
+ {"id": "crowd", "for": ["home"], "effect": "beds", "value": [1, 2]},
+ {"id": "cozy", "for": ["home"], "effect": "comfort", "value": [0.6, 1.0]},
+ {"id": "attic", "for": ["home"], "effect": "learn", "value": [0.5, 0.9]},
+ {"id": "bulk", "for": ["market"], "effect": "throughput", "value": [0.35, 0.60]},
+ {"id": "deli", "for": ["market"], "effect": "price", "value": [0.05, 0.09]},
+ {"id": "shelves", "for": ["tin_store"], "effect": "store", "value": [0.40, 0.70]},
+ {"id": "depot", "for": ["tin_store"], "effect": "depot", "value": [4, 7]},
+ {"id": "reading", "for": ["library"], "effect": "idea", "value": [0.30, 0.50]},
+ {"id": "school", "for": ["library"], "effect": "school", "value": [0.30, 0.55]},
+ {"id": "fame", "for": ["fun"], "effect": "fun", "value": [0.45, 0.80]},
+ {"id": "tips", "for": ["fun"], "effect": "price", "value": [0.03, 0.05]}
+]

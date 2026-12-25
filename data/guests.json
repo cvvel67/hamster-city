@@ -1,0 +1,54 @@
+{
+ "look": {
+  "jez": {"eyes": 0.985, "arm": [0.3, 0.62, 0.13], "gait": "waddle"},
+  "slimaczyca": {"eyes": 0.912, "gait": "slide"},
+  "kret": {"eyes": 0.915, "arm": [0.345, 0.66, 0.13], "gait": "waddle"},
+  "zaba": {"eyes": 0.925, "arm": [0.335, 0.6, 0.1], "gait": "hop"},
+  "wrobel": {"eyes": 0.925, "arm": [0.285, 0.68, 0.02], "gait": "hop"},
+  "mysz": {"eyes": 0.742, "arm": [0.185, 0.475, 0.06], "gait": "scurry"},
+  "biedronka": {"eyes": 0.545, "arm": [0.15, 0.325, 0.06], "gait": "scurry"},
+  "wiewiorka": {"eyes": 0.93, "arm": [0.25, 0.615, 0.1], "gait": "hop"}
+ },
+ "people": [
+  {"id": "wrobel", "level": 3, "piece": 0, "decor": "birdpost", "fx": "leaf", "chapters": [
+    [{"perk": "arrival", "v": 0.15}, {"perk": "luck", "v": 0.1}],
+    [{"perk": "orders", "v": 0.08, "cost": {"of": ["planks", "twigs"], "share": 0.2}}, {"kin": 1}, {"treasures": 2}],
+    [{"perk": "caravan", "v": 0.25}, {"perk": "price", "v": 0.02}]
+   ], "favours": [{"finds": 2}, {"seeds": 12}]},
+  {"id": "jez", "level": 5, "piece": 1, "decor": "cuckoo", "fx": "star", "chapters": [
+    [{"perk": "offline", "v": 0.03}, {"perk": "boost", "v": 60}],
+    [{"perk": "mood", "v": 2}, {"perk": "build", "v": 0.05, "cost": {"of": ["pebbles", "twigs"], "share": 0.2}}],
+    [{"perk": "learn", "v": 0.1}, {"perk": "mid", "v": 0.04}]
+   ], "favours": [{"charge": 1}, {"ideas": 2}]},
+  {"id": "mysz", "level": 7, "piece": 2, "decor": "easel", "fx": "heart", "chapters": [
+    [{"perk": "beauty", "v": 0.08}, {"perk": "price", "v": 0.02}],
+    [{"perk": "learn", "v": 0.1}, {"perk": "mood", "v": 2}, {"acorns": 3, "hearts": 4, "cost": {"of": ["berries", "clay", "fluff", "twigs"], "share": 0.2}}],
+    [{"perk": "arrival", "v": 0.15}, {"perk": "idea", "v": 0.08}]
+   ], "favours": [{"hearts": 3}, {"ideas": 2}]},
+  {"id": "slimaczyca", "level": 9, "piece": 4, "decor": "globe", "fx": "leaf", "chapters": [
+    [{"perk": "mood", "v": 2}, {"perk": "throughput", "v": 0.08}],
+    [{"treasures": 2}, {"ideas": 4}, {"acorns": 3}],
+    [{"perk": "store", "v": 0.06}, {"perk": "logistics", "v": 0.1}]
+   ], "favours": [{"treasures": 1}, {"seeds": 12}]},
+  {"id": "biedronka", "level": 11, "piece": 6, "decor": "ladyslide", "fx": "heart", "chapters": [
+    [{"perk": "mood", "v": 2, "cost": {"of": ["jam", "buns", "grain"], "share": 0.12}}, {"perk": "luck", "v": 0.1, "cost": {"of": ["thread", "fluff"], "share": 0.12}}, {"hearts": 4}],
+    [{"perk": "raw", "v": 0.04}, {"perk": "learn", "v": 0.1}],
+    [{"perk": "beauty", "v": 0.08}, {"acorns": 3, "hearts": 5, "cost": {"of": ["cakes", "jam", "buns", "grain"], "share": 0.15}}]
+   ], "favours": [{"hearts": 4}, {"finds": 3}]},
+  {"id": "kret", "level": 13, "piece": 5, "decor": "periscope", "fx": "dust", "chapters": [
+    [{"perk": "logistics", "v": 0.1}, {"perk": "raw", "v": 0.04}],
+    [{"perk": "product", "v": 0.04}, {"perk": "orders", "v": 0.08}],
+    [{"perk": "build", "v": 0.05}, {"perk": "store", "v": 0.06}]
+   ], "favours": [{"goods": {"of": ["bricks", "clay", "pebbles", "twigs"], "share": 0.25}}, {"charge": 1}]},
+  {"id": "zaba", "level": 15, "piece": 3, "decor": "bellstage", "fx": "note", "chapters": [
+    [{"perk": "mood", "v": 2}, {"perk": "throughput", "v": 0.08}],
+    [{"perk": "price", "v": 0.02, "cost": {"of": ["scarves", "thread", "fluff"], "share": 0.12}}, {"hearts": 6}, {"ideas": 4}],
+    [{"perk": "offline", "v": 0.03}, {"perk": "arrival", "v": 0.15}]
+   ], "favours": [{"hearts": 4}, {"seeds": 12}]},
+  {"id": "wiewiorka", "level": 18, "piece": 7, "decor": "goldnut", "fx": "seed", "chapters": [
+    [{"acorns": 4}, {"ideas": 5}],
+    [{"treasures": 3, "cost": {"minutes": 15}}, {"perk": "luck", "v": 0.12}],
+    [{"perk": "price", "v": 0.03}, {"perk": "cost", "v": 0.02}]
+   ], "favours": [{"acorns": 1}, {"treasures": 1}]}
+ ]
+}

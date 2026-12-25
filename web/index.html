@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Hamster City</title>
+<meta name="claude:search" content="Hamster City is a cozy 3D idle city builder about a tiny town of hamsters who live in acorns, boots and teacups in a forgotten garden. The player places buildings, winds the big alarm clock, watches the hamsters work and photographs street scenes; the town keeps working for up to eight hours while nobody looks. Polish and English, touch or mouse. Also known as: Miasto na sprężynę, idle tycoon, city builder, cozy sim game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+@font-face{font-family:Pestka;font-weight:500;src:url(pestka-medium.ttf);font-display:swap}
+@font-face{font-family:Pestka;font-weight:700;src:url(pestka-bold.ttf);font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#a9d9e8;color:#4a2f1d;font:500 17px/1.4 Pestka,system-ui,sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#game{position:fixed;inset:0;display:block;width:100%;height:100%;outline:0;touch-action:none}
+#poster{position:fixed;inset:0;transition:opacity .6s}
+#poster.gone{opacity:0;pointer-events:none}
+#poster img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+#card{position:absolute;left:50%;bottom:max(20px,4vh);transform:translateX(-50%);width:min(420px,calc(100% - 28px));padding:26px 26px 28px;text-align:center;background:#fff3dc;border-radius:34px;box-shadow:0 7px 0 #e0c08a,0 22px 44px #3a1d0a4d}
+#card::before{content:"";position:absolute;inset:9px;border:2.5px dashed #dcc08e;border-radius:26px;pointer-events:none}
+h1,h2{font-size:38px;line-height:1.05;font-weight:700}
+h2{font-size:31px}
+#stop{position:fixed;inset:0;background:#29170d73}
+p{margin-top:8px;color:#80604a}
+button{position:relative;margin-top:18px;min-width:210px;min-height:62px;padding:14px 34px 8px;border:0;border-radius:24px;background:#f08a3c;color:#fff;font:700 27px/1 Pestka,system-ui,sans-serif;box-shadow:0 7px 0 #c9651f;cursor:pointer}
+button:active{transform:translateY(5px);box-shadow:0 2px 0 #c9651f}
+button:focus-visible{outline:4px solid #4a2f1d;outline-offset:4px}
+#wait{margin-top:18px}
+#wait svg{display:block;width:100%;height:46px;overflow:visible}
+#wait path{fill:none;stroke-width:6;stroke-linecap:round}
+#note{font-size:15px;min-height:21px}
+[hidden]{display:none!important}
+@media (min-aspect-ratio:1/1){#card{left:auto;right:5vw;bottom:7vh;transform:none}}
+@media (max-height:430px){#card{padding:16px 22px 18px;bottom:12px}h1{font-size:28px}button,#wait{margin-top:10px}button{min-height:52px}}
+@media (prefers-reduced-motion:reduce){#poster{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1"></canvas>
+<div id="poster">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset="poster-tall.webp">
+    <img src="poster-wide.webp" alt="Miasteczko chomików w ogrodzie: wielki budzik, domki z żołędzi i targ pod parasolem">
+  </picture>
+  <main id="card">
+    <h1>Hamster City</h1>
+    <p id="lead">Chomiki budują miasto w zapomnianym ogrodzie.</p>
+    <button id="play" type="button">Graj</button>
+    <div id="wait" role="progressbar" aria-valuemin="0" aria-valuemax="100" hidden>
+      <svg viewBox="0 0 360 46" preserveAspectRatio="none" aria-hidden="true"><path id="coil" stroke="#ecd9b2"/><path id="wound" stroke="#efb02e"/></svg>
+    </div>
+    <p id="note"></p>
+  </main>
+</div>
+<script src="files.js"></script>
+<script>
+{
+  // Start page of the browser version: fetches the game in parts, keeps them for the next visit, starts the engine.
+  const $ = id => document.getElementById(id);
+  const polish = !navigator.language || navigator.language.toLowerCase().startsWith('pl');
+  const T = polish ? {
+    size: m => `Pierwsze uruchomienie pobiera ${m} MB.`, fresh: m => `Nowa wersja gry: ${m} MB do pobrania.`, load: (a, b) => `${a} z ${b} MB`, open: 'Chomiki się budzą…',
+    old: 'Ta przeglądarka nie potrafi wyświetlić gry. Spróbuj w aktualnym Chrome, Edge, Firefoksie albo Safari.',
+    fail: 'Pobieranie się przerwało.', again: 'Spróbuj ponownie', keep: 'Uwaga: ta przeglądarka nie zapamięta miasta po zamknięciu.', crash: 'Gra nie wystartowała: ',
+    stop: ['Chomiki się potknęły', 'Gra stanęła przez błąd. Miasto jest zapisane, wróci takie jak przed chwilą.', 'Wróć do miasta']
+  } : {
+    size: m => `The first start downloads ${m} MB.`, fresh: m => `A new version of the game: ${m} MB to download.`, load: (a, b) => `${a} of ${b} MB`, open: 'The hamsters are waking up…',
+    old: 'This browser cannot show the game. Please try a current Chrome, Edge, Firefox or Safari.',
+    fail: 'The download was interrupted.', again: 'Try again', keep: 'Note: this browser will not remember your town after closing.', crash: 'The game did not start: ',
+    stop: ['The hamsters have tripped', 'An error has stopped the game. Your town is saved and comes back as it was a moment ago.', 'Back to the town']
+  };
+  if (!polish) {
+    document.documentElement.lang = 'en';
+    $('lead').textContent = 'Hamsters build a town in a forgotten garden.';
+    $('play').textContent = 'Play';
+  }
+  const mb = n => Math.max(1, Math.round(n / 1e6));
+  const say = t => { $('note').textContent = t; };
+
+  // the mainspring that is being wound
+  let d = 'M8 38';
+  for (let i = 0; i < 18; i++) { const x = 8 + i * 19.2; d += ` C${x + 4} 2 ${x + 24} 2 ${x + 21} 26 S${x + 9} 44 ${x + 19.2} 38`; }
+  $('coil').setAttribute('d', d);
+  $('wound').setAttribute('d', d);
+  const len = $('wound').getTotalLength();
+  $('wound').style.strokeDasharray = len;
+  const wind = k => { $('wound').style.strokeDashoffset = len * (1 - k); $('wait').setAttribute('aria-valuenow', Math.round(k * 100)); };
+
+  // --- a small store in the browser, so that the second visit starts without a download
+  const box = new Promise(done => {
+    try {
+      const r = indexedDB.open('hamster-city-files', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('parts');
+      r.onsuccess = () => done(r.result);
+      r.onerror = r.onblocked = () => done(null);
+    } catch (e) { done(null); }
+  });
+  const ask = async (mode, act) => {
+    const db = await box;
+    if (!db) return null;
+    return new Promise(done => {
+      try {
+        const t = db.transaction('parts', mode), q = act(t.objectStore('parts'));
+        t.oncomplete = () => done(q ? q.result : null);
+        t.onerror = t.onabort = () => done(null);
+      } catch (e) { done(null); }
+    });
+  };
+
+  const parts = FILES.flatMap(f => f.parts);
+  const total = parts.reduce((s, p) => s + p.size, 0);
+  let got = 0;
+
+  async function part(p) {
+    const kept = await ask('readonly', s => s.get(p.key));
+    if (kept && kept.byteLength === p.size) { got += p.size; show(); return kept; }
+    const res = await fetch(p.url);
+    if (!res.ok) throw new Error(p.url + ' ' + res.status);
+    const reader = res.body.getReader(), out = new Uint8Array(p.size);
+    let at = 0;
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        out.set(value, at);
+        at += value.length;
+        got += value.length;
+        show();
+      }
+      if (at !== p.size) throw new Error(p.url + ' is incomplete');
+    } catch (e) { got -= at; throw e; }
+    ask('readwrite', s => s.put(out.buffer, p.key));
+    return out.buffer;
+  }
+
+  function show() { wind(got / total * .75); say(T.load(mb(got), mb(total))); }
+
+  // the game reports how far the opening has come; the poster stays until the town can be seen
+  let there = false;
+  window.townWakes = k => {
+    if (there) return;
+    wind(.8 + .2 * Math.min(k, 1));
+    if (k < 2) return;
+    there = true;
+    $('poster').classList.add('gone');
+    setTimeout(() => $('poster')?.remove(), 900);
+  };
+
+  // a picture that has stopped without a word looks like a broken phone: say what happened and offer the way back
+  const stopped = () => {
+    if ($('stop')) return;
+    const box = document.createElement('div'), card = document.createElement('div');
+    box.id = 'stop';
+    card.id = 'card';
+    card.setAttribute('role', 'alertdialog');
+    const [h, p, b] = ['h2', 'p', 'button'].map((t, i) => { const e = document.createElement(t); e.textContent = T.stop[i]; card.append(e); return e; });
+    b.type = 'button';
+    b.onclick = () => location.reload();
+    $('poster')?.remove();
+    box.append(card);
+    document.body.append(box);
+    b.focus();
+  };
+  const fatal = e => e instanceof WebAssembly.RuntimeError || /memory access|out of bounds|unreachable|Maximum call stack|Aborted\(/.test(String(e && e.message || e));
+  addEventListener('error', e => { if (there && fatal(e.error || e.message)) stopped(); });
+  addEventListener('unhandledrejection', e => { if (there && fatal(e.reason)) stopped(); });
+  // the engine answers a lost picture with a bare alert; phones take it away when memory runs short
+  $('game').addEventListener('webglcontextlost', e => { e.stopImmediatePropagation(); e.preventDefault(); stopped(); });
+
+  // how much of the picture's top and bottom edge is covered: bars of the phone itself,
+  // and inside a Claude artifact a small button that sits in the lower right corner
+  const room = document.createElement('i');
+  room.style.cssText = 'position:fixed;visibility:hidden;width:0;height:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)';
+  document.body.append(room);
+  const framed = location.hostname.endsWith('.claudeusercontent.com');
+  window.townEdges = low => {
+    const c = getComputedStyle(room);
+    return low ? Math.max(parseFloat(c.paddingBottom) || 0, framed && innerWidth < 700 ? 42 : 0) : parseFloat(c.paddingTop) || 0;
+  };
+
+  async function whole(f) {
+    let b = new Blob(await Promise.all(f.parts.map(part)));
+    if (f.gzip) b = await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+    return b;
+  }
+
+  // the engine asks for its files by name and gets what is already here
+  const ready = {}, real = window.fetch.bind(window);
+  window.fetch = (u, o) => {
+    const name = String(u && u.url || u).split(/[?#]/)[0].split('/').pop();
+    return ready[name] ? Promise.resolve(new Response(ready[name], { headers: { 'Content-Type': name.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream' } })) : real(u, o);
+  };
+
+  // The engine also asks for a general version of every material, with lamps and fog this game does not have.
+  // It is never drawn with, so an empty stand-in saves the browser half of the work at the first start.
+  if (window.WebGL2RenderingContext) {
+    const P = WebGL2RenderingContext.prototype, source = P.shaderSource;
+    P.shaderSource = function (s, t) {
+      if (t.includes('#define BASE_PASS') && t.includes('MAX_FORWARD_LIGHTS') && !t.includes('#define DISABLE_LIGHT_OMNI'))
+        t = '#version 300 es\n' + (this.getShaderParameter(s, this.SHADER_TYPE) === this.VERTEX_SHADER ? 'void main(){gl_Position=vec4(0.);}' : 'precision mediump float;out vec4 c;void main(){c=vec4(0.);}');
+      return source.call(this, s, t);
+    };
+  }
+
+  const able = () => {
+    if (!('DecompressionStream' in window) || !('WebAssembly' in window)) return false;
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return !!gl;
+  };
+
+  async function start() {
+    $('play').hidden = true;
+    $('wait').hidden = false;
+    got = 0;
+    show();
+    try {
+      await Promise.all(FILES.map(async f => { ready[f.name] = await whole(f); }));
+    } catch (e) {
+      console.error(e);
+      $('wait').hidden = true;
+      $('play').hidden = false;
+      $('play').textContent = T.again;
+      say(T.fail);
+      return;
+    }
+    say(T.open);
+    // very dense phone screens would make the picture heavy without making it nicer
+    const dense = window.devicePixelRatio || 1;
+    if (dense > 2) Object.defineProperty(window, 'devicePixelRatio', { get: () => 2, configurable: true });
+    try {
+      const sizes = Object.fromEntries(FILES.map(f => [f.name, ready[f.name].size]));
+      const engine = new Engine({ canvas: $('game'), executable: 'engine', mainPack: 'town.pck', fileSizes: sizes, canvasResizePolicy: 2, focusCanvas: true, experimentalVK: true, args: [] });
+      await engine.startGame();
+      delete ready['town.pck'];
+      setTimeout(() => window.townWakes(2), 90000);
+      const old = new Set(parts.map(p => p.key));
+      ask('readwrite', s => { const q = s.getAllKeys(); q.onsuccess = () => q.result.forEach(k => old.has(k) || s.delete(k)); return null; });
+    } catch (e) {
+      console.error(e);
+      say(T.crash + (e && e.message || e));
+    }
+  }
+
+  (async () => {
+    if (!able()) { $('play').hidden = true; say(T.old); return; }
+    $('play').addEventListener('click', start);
+    const keys = await ask('readonly', s => s.getAllKeys());
+    if (keys === null) say(T.keep);
+    else {
+      const miss = parts.filter(p => !keys.includes(p.key)).reduce((s, p) => s + p.size, 0);
+      if (miss) say((miss < total ? T.fresh : T.size)(mb(miss)));
+    }
+  })();
+  document.addEventListener('contextmenu', e => e.preventDefault());
+}
+</script>
+</body>
+</html>

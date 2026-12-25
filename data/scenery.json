@@ -1,0 +1,18 @@
+[
+ {"m": "hose", "u": 3.3, "v": -10.35, "yaw": 45, "y": 1.15, "region": "polana", "clear": 1.6},
+ {"m": "stump", "u": -17.2, "v": -28.8, "yaw": 45, "s": 1.05, "region": "sad", "clear": 5.0},
+ {"m": "wateringcan", "u": 29.0, "v": -10.4, "yaw": 62, "s": 1.0, "region": "staw", "clear": 3.4},
+ {"m": "gnome", "u": 20.5, "v": -28.4, "yaw": 45, "s": 0.95, "region": "skalniak", "clear": 3.0},
+ {"m": "flowerpot", "u": -34.0, "v": -5.0, "yaw": 75, "s": 1.0, "region": "grzadka", "clear": 4.4},
+ {"m": "trowel", "u": -24.5, "v": 12.2, "yaw": 30, "s": 0.9, "region": "grzadka", "clear": 1.8},
+ {"m": "scarecrow", "u": -27.5, "v": 3.0, "yaw": 50, "s": 1.25, "region": "grzadka", "clear": 1.0},
+ {"m": "cloche", "n": "solid", "u": 0.3, "v": -42.6, "yaw": 0, "s": 1.0, "region": "klosz", "clear": 0},
+ {"m": "cloche", "n": "glass", "u": 0.3, "v": -42.6, "yaw": 0, "s": 1.0, "region": "klosz", "clear": 0, "glass": true},
+ {"m": "lilypads", "n": "bloom", "u": 22.0, "v": 3.6, "yaw": 20, "y": -0.2, "region": "staw", "clear": 0},
+ {"m": "lilypads", "n": "pad", "u": 26.0, "v": 6.0, "yaw": 80, "y": -0.2, "region": "staw", "clear": 0},
+ {"m": "lilypads", "n": "bloom", "u": 31.6, "v": 3.0, "yaw": 200, "y": -0.2, "s": 1.2, "region": "staw", "clear": 0},
+ {"m": "lilypads", "n": "pad", "u": 23.0, "v": -2.4, "yaw": 140, "y": -0.2, "region": "staw", "clear": 0},
+ {"m": "reeds", "u": 28.6, "v": -0.8, "yaw": 0, "y": -0.1, "region": "staw", "clear": 0},
+ {"m": "rocks", "n": "group", "u": 5.4, "v": -9.3, "yaw": 30, "y": -0.1, "region": "polana", "clear": 0},
+ {"m": "rocks", "n": "small", "u": 1.6, "v": -8.2, "yaw": 80, "y": -0.05, "s": 1.4, "region": "polana", "clear": 0}
+]

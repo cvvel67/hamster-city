@@ -1,0 +1,144 @@
+[
+ {
+  "id": "babcia",
+  "fur": 1,
+  "cloth": 7,
+  "wear": [
+   "apron",
+   "glasses"
+  ],
+  "tool": "",
+  "work": "bakery",
+  "talent": "kucharz",
+  "when": {
+   "kind": "level",
+   "of": "bakery",
+   "n": 4
+  },
+  "acorns": 0
+ },
+ {
+  "id": "trocinka",
+  "fur": 4,
+  "cloth": 1,
+  "wear": [
+   "bandana",
+   "mustache"
+  ],
+  "tool": "hammer",
+  "work": "sawmill",
+  "talent": "rzemieslnik",
+  "when": {
+   "kind": "level",
+   "of": "sawmill",
+   "n": 5
+  },
+  "acorns": 4
+ },
+ {
+  "id": "rzodkiew",
+  "fur": 10,
+  "cloth": 5,
+  "wear": [
+   "straw",
+   "bag"
+  ],
+  "tool": "hoe",
+  "work": "field",
+  "talent": "rolnik",
+  "when": {
+   "kind": "made",
+   "of": "grain",
+   "n": 6000
+  },
+  "acorns": 5
+ },
+ {
+  "id": "igielka",
+  "fur": 5,
+  "cloth": 10,
+  "wear": [
+   "glasses",
+   "scarf"
+  ],
+  "tool": "needle",
+  "work": "tailor",
+  "talent": "rzemieslnik",
+  "when": {
+   "kind": "made",
+   "of": "scarves",
+   "n": 250
+  },
+  "acorns": 6
+ },
+ {
+  "id": "okruszek",
+  "fur": 3,
+  "cloth": 8,
+  "wear": [
+   "glasses",
+   "bow"
+  ],
+  "tool": "",
+  "work": "library",
+  "talent": "uczony",
+  "when": {
+   "kind": "research",
+   "n": 6
+  },
+  "acorns": 7
+ },
+ {
+  "id": "sitko",
+  "fur": 9,
+  "cloth": 3,
+  "wear": [
+   "captain",
+   "mustache"
+  ],
+  "tool": "",
+  "work": "market",
+  "talent": "handlarz",
+  "when": {
+   "kind": "boats",
+   "n": 3
+  },
+  "acorns": 8
+ },
+ {
+  "id": "swietlik",
+  "fur": 7,
+  "cloth": 1,
+  "wear": [
+   "thimble",
+   "scarf"
+  ],
+  "tool": "lamp",
+  "work": "lantern_shop",
+  "talent": "rzemieslnik",
+  "when": {
+   "kind": "made",
+   "of": "lanterns",
+   "n": 300
+  },
+  "acorns": 10
+ },
+ {
+  "id": "drops",
+  "fur": 6,
+  "cloth": 4,
+  "wear": [
+   "top",
+   "bow"
+  ],
+  "tool": "",
+  "work": "patisserie",
+  "talent": "kucharz",
+  "when": {
+   "kind": "have",
+   "of": "theatre",
+   "n": 1
+  },
+  "acorns": 12
+ }
+]

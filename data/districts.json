@@ -1,0 +1,7 @@
+[
+ {"id": "craft", "tone": "d5463f", "fits": ["mill", "sawmill", "spinnery", "kiln", "bakery", "tailor", "jam_kitchen", "toy_shop", "pottery", "lantern_shop", "patisserie", "praline_shop"], "decor": ["lamp", "compass", "cuckoo", "easel", "globe", "periscope"], "each": 0.02, "effect": "learn", "value": 0.01},
+ {"id": "garden", "tone": "5b9241", "fits": ["field", "twig_hut", "quarry", "fluff_farm", "berry_patch", "clay_pit", "glass_dig", "apiary", "cocoa_grove"], "decor": ["flowerbed", "fence", "tulips", "cactus", "topiary", "pondlet", "arch", "birdpost", "catkins", "jacko", "haystack", "harvest"], "each": 0.02, "effect": "beauty", "value": 0.015},
+ {"id": "trade", "tone": "ec8336", "fits": ["market", "tin_store", "post", "cable_tower", "harbor", "railway", "balloon"], "decor": ["signpost", "table", "mailbox", "gumball", "goldnut", "lemonade", "ginger", "sleigh"], "each": 0.03, "effect": "price", "value": 0.005},
+ {"id": "play", "tone": "4e90bd", "fits": ["wheel", "square", "playground", "tea_house", "theatre", "carousel"], "decor": ["pinwheel", "stringlights", "swing", "knight", "balloons", "kite", "ladyslide", "bellstage", "eggs", "tinpool"], "each": 0.03, "effect": "boost", "value": 15},
+ {"id": "quiet", "tone": "7b4a78", "fits": ["acorn_house", "boot_house", "mug_house", "pumpkin_villa", "library", "observatory"], "decor": ["bench", "snail", "fountain", "statue", "chimes", "lounger", "snowglobe"], "each": 0.03, "effect": "friends", "value": 0.02, "beds": [0, 1, 2]}
+]

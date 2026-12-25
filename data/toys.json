@@ -1,0 +1,8 @@
+[
+ {"id": "mouse", "level": 12, "does": "finds", "turns": [6, 12, 20], "cost": {"ideas": 120, "seeds": 150000, "toys": 60}, "look": {"gait": "dart", "speed": 1.9, "a": [0, 0.27, -0.43], "load": [0, 0.7, -0.15], "top": 0.94, "likes": []}},
+ {"id": "frog", "level": 13, "does": "ribbons", "turns": [4, 8, 14], "cost": {"ideas": 160, "seeds": 250000, "toys": 80, "thread": 80}, "look": {"gait": "hop", "speed": 1.7, "a": [0, 0.46, 0.475], "b": [0, 0.46, 0.475], "top": 0.82, "likes": ["town_hall", "square", "twig_hut", "boot_house", "clay_pit"]}},
+ {"id": "duck", "level": 14, "does": "orders", "turns": [4, 8, 14], "cost": {"ideas": 260, "seeds": 500000, "toys": 100, "planks": 160}, "look": {"gait": "waddle", "speed": 1.35, "a": [0.325, 0.46, -0.02], "b": [-0.325, 0.46, -0.02], "load": [0, 0.755, 0.51], "top": 1.12, "likes": ["post", "acorn_house", "boot_house", "mug_house", "pumpkin_villa", "library"]}},
+ {"id": "crab", "level": 15, "does": "boat", "turns": [1, 2, 3], "cost": {"ideas": 400, "seeds": 900000, "toys": 120, "bricks": 90}, "look": {"gait": "side", "speed": 1.6, "a": [0.34, 0.36, 0.16], "b": [-0.34, 0.36, 0.16], "load": [0, 0.56, -0.06], "top": 0.81, "likes": ["harbor"]}},
+ {"id": "elephant", "level": 17, "does": "water", "turns": [0, 0, 0], "cost": {"ideas": 600, "seeds": 2000000, "toys": 150, "pots": 60}, "look": {"gait": "roll", "speed": 1.0, "a": [0, 0.655, 0.545], "top": 1.09, "likes": ["field", "berry_patch", "apiary", "cocoa_grove"]}},
+ {"id": "bear", "level": 18, "does": "wheel", "turns": [1, 2, 4], "cost": {"ideas": 900, "seeds": 3500000, "toys": 200, "scarves": 120}, "look": {"gait": "march", "speed": 1.15, "a": [0.235, 0.6, 0.03], "b": [-0.235, 0.6, 0.03], "top": 1.4, "likes": ["wheel", "playground", "square", "theatre"]}}
+]

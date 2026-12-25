@@ -1,0 +1,12 @@
+[
+ {"id": "cherry", "level": 1, "a": "", "b": ""},
+ {"id": "sea", "level": 1, "a": "4a86b8", "b": "f0b84a"},
+ {"id": "mint", "level": 3, "a": "7cc3a4", "b": "e2705c"},
+ {"id": "honey", "level": 5, "a": "f0b23e", "b": "8a5a3c"},
+ {"id": "lavender", "level": 7, "a": "9a83c6", "b": "f2c6d0"},
+ {"id": "rose", "level": 9, "a": "ef9aa8", "b": "7fa66a"},
+ {"id": "forest", "level": 12, "a": "5d8f4c", "b": "e39a45"},
+ {"id": "plum", "level": 15, "a": "85456f", "b": "e8c25a"},
+ {"id": "night", "level": 18, "a": "44507e", "b": "c9d3e6"},
+ {"id": "cream", "level": 21, "a": "f3e4c4", "b": "b98457"}
+]
